@@ -43,6 +43,11 @@ pytest-pgsnap now requires Python 3.11 or newer. Python 3.10 reached end of life
 
 ### Development
 
+#### CI checks snapshot strategies on each supported Python version (#15)
+
+The snapshot classes, their tests and the Sphinx configuration share a ty
+check. Each CI job verifies its pytest major before running the suite.
+
 #### Python 3.14 and the pytest majors are tested (#10)
 
 The matrix covers Python 3.11 through 3.14 against pytest 7, 8, and 9 — the
