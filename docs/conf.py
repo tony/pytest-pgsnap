@@ -187,9 +187,9 @@ def linkcode_resolve(domain: str, info: dict[str, str]) -> str | None:
     try:
         source, lineno = inspect.getsourcelines(obj)
     except Exception:
-        lineno = None
-
-    linespec = f"#L{lineno}-L{lineno + len(source) - 1}" if lineno else ""
+        linespec = ""
+    else:
+        linespec = f"#L{lineno}-L{lineno + len(source) - 1}" if lineno else ""
 
     fn = relpath(fn, start=pathlib.Path(pgsnap.__file__).parent)
 

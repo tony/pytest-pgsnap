@@ -37,7 +37,7 @@ $ uv run ruff format . --check
 Type-check:
 
 ```console
-$ uv run mypy .
+$ uv run ty check --error-on-warning
 ```
 
 Test:
@@ -46,7 +46,9 @@ Test:
 $ uv run pytest
 ```
 
-CI additionally runs the test gate with coverage capture:
+The local type check targets Python 3.11. CI checks each matrix
+interpreter and installs the matching pytest major before running the
+snapshot tests and documentation collector with coverage:
 `uv run pytest --cov=./ --cov-report=xml`.
 
 Documentation is a gate, not a courtesy. Examples in docstrings and
