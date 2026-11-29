@@ -11,7 +11,7 @@ windows:
   panes:
   - focus: true
   - pane
-  - make watch_mypy
+  - uv run ty check --watch --error-on-warning
   - make watch_test
 - window_name: docs
   layout: main-horizontal

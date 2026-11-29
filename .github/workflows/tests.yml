@@ -7,6 +7,9 @@ jobs:
     if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
 
     runs-on: ubuntu-latest
+    env:
+      UV_PYTHON: ${{ matrix.python-version }}
+      UV_FROZEN: "true"
     strategy:
       matrix:
         python-version: ['3.11', '3.12', '3.13', '3.14', '3.15']
@@ -30,25 +33,35 @@ jobs:
         run: uv sync --all-extras --dev
 
       - name: Install specific pytest version
-        run: uv pip install "pytest~=${{ matrix.pytest-version }}.0"
+        run: uv pip install --python .venv "pytest~=${{ matrix.pytest-version }}.0" pytest-rerunfailures
 
-      - name: Print python and pytest versions
+      - name: Verify Python and pytest versions
+        env:
+          PYTEST_MAJOR: ${{ matrix.pytest-version }}
         run: |
-          python -V
-          uv run python -V
-          uv run pytest --version
+          uv run --no-sync python - <<'PYTHON'
+          import os
+          import platform
+          import sys
+
+          import pytest
+
+          print(f"Python {platform.python_version()}, pytest {pytest.__version__}")
+          assert f"{sys.version_info.major}.{sys.version_info.minor}" == os.environ["UV_PYTHON"]
+          assert pytest.__version__.split(".")[0] == os.environ["PYTEST_MAJOR"]
+          PYTHON
 
       - name: Lint with ruff check
-        run: uv run ruff check .
+        run: uv run --no-sync ruff check .
 
       - name: Format with ruff format
-        run: uv run ruff format . --check
+        run: uv run --no-sync ruff format . --check
 
-      - name: Lint with mypy
-        run: uv run mypy .
+      - name: Check types with ty
+        run: uv run --no-sync ty check --error-on-warning --python-version ${{ matrix.python-version }}
 
       - name: Test with pytest
-        run: uv run py.test --cov=./ --cov-report=xml
+        run: uv run --no-sync py.test --cov=./ --cov-report=xml
 
       - uses: codecov/codecov-action@v7
         with:
