@@ -24,23 +24,15 @@ classifiers = [
   "Topic :: Utilities",
   "Topic :: System :: Shells",
 ]
-packages = [
-  { include = "*", from = "src" },
-]
-include = [
-  { path = "tests", format = "sdist" },
-]
 readme = 'README.md'
 keywords = []
-homepage = "https://pytest-pgsnap.git-pull.com"
 dependencies = [
 ]
 
 [project.urls]
-"Bug Tracker" = "https://github.com/tony/pytest-pgsnap/issues"
-Documentation = "https://pytest-pgsnap.git-pull.com"
 Repository = "https://github.com/tony/pytest-pgsnap"
-Changes = "https://github.com/tony/pytest-pgsnap/blob/master/CHANGES"
+Changelog = "https://github.com/tony/pytest-pgsnap/blob/main/CHANGES"
+Issues = "https://github.com/tony/pytest-pgsnap/issues"
 
 [dependency-groups]
 dev = [
